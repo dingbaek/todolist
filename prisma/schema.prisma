@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id             String    @id @default(uuid())
+  content        String
+  remindTime     DateTime?
+  isCompleted    Boolean   @default(false)
+  reminded30Mins Boolean   @default(false)
+  reminded15Mins Boolean   @default(false)
+  reminded5Mins  Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+}
+
+model WorkLog {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+}
